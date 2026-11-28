@@ -41,6 +41,8 @@ jobs:
 
       - name: Verify Gradle, run tests, and build the release variant
         shell: bash
+        env:
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
         run: |
           cd "$RUNNER_TEMP"
           curl --fail --location --retry 3 --output gradle.zip \
