@@ -1,6 +1,5 @@
 package com.desmond.gptwake;
 
-import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -55,20 +54,6 @@ public class ControlReceiver extends BroadcastReceiver {
             case "rec_stop":
                 AudioProbe.stop();
                 break;
-            case "hangup": {
-                PendingIntent pi = VoiceNotificationListener.hangUpIntent();
-                if (pi == null) {
-                    L.i("HANGUP_NO_INTENT");
-                    break;
-                }
-                try {
-                    pi.send();
-                    L.i("HANGUP_SENT");
-                } catch (Throwable t) {
-                    L.e("HANGUP_FAIL", t);
-                }
-                break;
-            }
             case "shim_launch":
             case "shim_fgs": {
                 Intent i = new Intent(app, ShimActivity.class)
@@ -240,8 +225,7 @@ public class ControlReceiver extends BroadcastReceiver {
                         + " fgs=" + WakeService.isForegroundNow()
                         + " audioMode=" + AudioStateMonitor.modeName(AudioStateMonitor.mode())
                         + " voiceConfirmed=" + AudioStateMonitor.isVoiceConfirmed()
-                        + " own=" + AudioStateMonitor.ownCaptureState()
-                        + " hangUp=" + (VoiceNotificationListener.hangUpIntent() != null));
+                        + " own=" + AudioStateMonitor.ownCaptureState());
                 break;
             }
             default:
